@@ -328,13 +328,15 @@ export const Home = () => {
                  <h3 className="text-2xl md:text-4xl font-display font-bold text-primary italic mb-6 leading-tight">
                    Jelajahi Riset Terkini, Jurnal Terindeks, & Prestasi Ilmiah.
                  </h3>
-                 <Link 
-                   to="/publikasi" 
+                 <a 
+                   href="https://jurnal.unimed.ac.id/2012/index.php/index/en"
+                   target="_blank"
+                   rel="noopener noreferrer"
                    className="inline-flex items-center gap-3 text-primary font-bold hover:text-accent transition-colors text-sm"
                  >
                    Telusuri Jurnal & Publikasi
                    <ArrowRight className="w-4 h-4 text-accent" />
-                 </Link>
+                 </a>
                </div>
                <div className="flex gap-3 mt-8">
                   <div className="h-2 w-12 bg-accent rounded-full" />

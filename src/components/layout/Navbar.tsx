@@ -68,7 +68,7 @@ export const Navbar = () => {
       children: [
         { name: 'Penelitian & Riset', href: '/penelitian' },
         { name: 'Pengabdian Masyarakat', href: '/pengabdian' },
-        { name: 'Publikasi & Jurnal', href: '/publikasi' },
+        { name: 'Publikasi & Jurnal', href: 'https://jurnal.unimed.ac.id/2012/index.php/index/en' },
         { name: 'Konferensi Ilmiah', href: '/konferensi' },
       ]
     },
@@ -379,6 +379,17 @@ export const Navbar = () => {
                                       )}
                                     </AnimatePresence>
                                   </>
+                                ) : child.href?.startsWith('http') ? (
+                                  <a
+                                    href={child.href}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="text-base font-medium text-white/80 hover:text-accent py-1 flex items-center justify-between transition-colors"
+                                    onClick={() => setMobileMenuOpen(false)}
+                                  >
+                                    <span>{child.name}</span>
+                                    <ArrowUpRight className="w-4 h-4 text-accent opacity-70" />
+                                  </a>
                                 ) : (
                                   <Link
                                     to={child.href!}
