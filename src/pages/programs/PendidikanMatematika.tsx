@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { ContentPage } from '../../pages/PlaceholderPage';
-import { ZoomIn, X, Calendar, MapPin, Award, CheckCircle2, ChevronRight, Sparkles } from 'lucide-react';
+import { ZoomIn, X, Calendar, MapPin, ChevronRight, ExternalLink } from 'lucide-react';
 
 import pkmRshImg from '../../assets/pendidikan-matematika/prestasi-pkm-rsh.webp';
 import doktorBudiImg from '../../assets/pendidikan-matematika/doktor-budi-siregar.webp';
@@ -9,6 +9,9 @@ import kunjunganLabImg from '../../assets/pendidikan-matematika/kunjungan-lab-sm
 import semnasImg from '../../assets/pendidikan-matematika/semnas-matematika-2025.webp';
 import aistsseImg from '../../assets/pendidikan-matematika/aistsse-2025.webp';
 import webinarHmjImg from '../../assets/pendidikan-matematika/webinar-hmj-2025.webp';
+import callPaperFibonaciImg from '../../assets/pendidikan-matematika/call-paper-fibonaci-2026.webp';
+import pemilihanKajurImg from '../../assets/pendidikan-matematika/pemilihan-kajur-2026.webp';
+import hariGuruImg from '../../assets/pendidikan-matematika/hari-guru-2026.webp';
 
 interface WartaItem {
   id: string;
@@ -21,6 +24,7 @@ interface WartaItem {
   summary: string;
   detail: string[];
   image: string;
+  link?: string;
   featured?: boolean;
 }
 
@@ -209,6 +213,55 @@ export const PendidikanMatematika = () => {
         "Ketua Umum HMJ: Aditya Ario Pangestu | Moderator: Sella Amalia."
       ],
       image: webinarHmjImg
+    },
+    {
+      id: "call-paper-fibonaci-2026",
+      title: "Call Paper Jurnal FIBONACI: Edisi Februari 2026 (Vol. 7, No. 1)",
+      category: "konferensi",
+      categoryLabel: "Publikasi Jurnal (Sinta 5)",
+      badgeTone: "bg-sky-50 text-sky-900 border-sky-300",
+      date: "Februari 2026",
+      location: "Jurnal Pendidikan Matematika UNIMED",
+      summary: "Jurnal FIBONACI (Jurnal Pendidikan Matematika Universitas Negeri Medan) membuka penerimaan naskah ilmiah untuk edisi Februari 2026 Volume 7 Nomor 1 bagi akademisi, peneliti, dan praktisi pendidikan.",
+      detail: [
+        "Scope Kajian: Desain & Model Pembelajaran, Pengembangan Profesional Guru, Media & Teknologi Pembelajaran, Evaluasi Pembelajaran, serta Teori, Kurikulum, dan Filsafat Pendidikan Matematika.",
+        "Akreditasi & Indeksasi: Sinta 5 (S5), Dimensions, GARUDA, Indonesia OneSearch, dan Google Scholar.",
+        "Narahubung Redaksi: Suwanto (0853-7128-6605) & Nadra Afiati (0812-6430-5316)."
+      ],
+      image: callPaperFibonaciImg,
+      link: "https://jurnal.unimed.ac.id/2012/index.php/JFi"
+    },
+    {
+      id: "pemilihan-kajur-2026",
+      title: "Pemilihan Calon Ketua Jurusan Matematika FMIPA UNIMED Periode 2026–2030",
+      category: "kolaborasi",
+      categoryLabel: "Agenda Jurusan",
+      badgeTone: "bg-emerald-50 text-emerald-900 border-emerald-300",
+      date: "21 Oktober 2026",
+      location: "FMIPA Universitas Negeri Medan",
+      summary: "Dengan penuh semangat dan kebersamaan, FMIPA Universitas Negeri Medan melaksanakan pemilihan calon Ketua Jurusan Matematika untuk periode 2026–2030 sebagai bagian penting penguatan tata kelola akademik.",
+      detail: [
+        "Waktu Pelaksanaan: Rabu, 21 Oktober 2026 di lingkungan Fakultas Matematika dan Ilmu Pengetahuan Alam UNIMED.",
+        "Peserta: Jajaran pimpinan fakultas, dosen, dan civitas akademika Jurusan Matematika FMIPA UNIMED.",
+        "Tujuan Kegiatan: Menentukan kepemimpinan jurusan serta mendukung kemajuan akademik dan kualitas pendidikan periode 2026–2030."
+      ],
+      image: pemilihanKajurImg
+    },
+    {
+      id: "hari-guru-2026",
+      title: "Selamat Hari Guru 2026: Terima Kasih Guru, Terang di Setiap Langkah Kami",
+      category: "kolaborasi",
+      categoryLabel: "Apresiasi Pendidik",
+      badgeTone: "bg-yellow-50 text-yellow-900 border-yellow-300",
+      date: "25 November 2026",
+      location: "Pendidikan Matematika FMIPA UNIMED",
+      summary: "Peringatan Hari Guru Nasional 25 November 2026 sebagai penghormatan atas dedikasi, kesabaran, dan ketulusan para pendidik dalam membimbing generasi penerus bangsa menuju masa depan berkualitas.",
+      detail: [
+        "Filosofi Ki Hajar Dewantara: Ing ngarso suntulodo, Ing madya mangunkarso, Tut Wuri Handayani.",
+        "Refleksi Pendidikan: Semua tempat adalah sekolah, semua orang adalah guru.",
+        "Semangat Kolaborasi: Terus menginspirasi dan mendidik karena guru hebat melahirkan generasi hebat."
+      ],
+      image: hariGuruImg
     }
   ];
 
@@ -407,7 +460,7 @@ export const PendidikanMatematika = () => {
             </div>
 
             {/* Filter Kategori Minimalis */}
-            <div className="inline-flex p-1.5 bg-stone-100 rounded-2xl border border-stone-200/80 self-start md:self-auto">
+            <div className="inline-flex flex-wrap p-1.5 bg-stone-100 rounded-2xl border border-stone-200/80 self-start md:self-auto">
               <button
                 onClick={() => setActiveFilter('all')}
                 className={`px-4 py-2 text-xs font-medium rounded-xl transition-all cursor-pointer ${
@@ -436,7 +489,7 @@ export const PendidikanMatematika = () => {
                     : 'text-primary/70 hover:text-primary hover:bg-stone-200/50'
                 }`}
               >
-                Konferensi
+                Seminar & Jurnal
               </button>
               <button
                 onClick={() => setActiveFilter('kolaborasi')}
@@ -446,7 +499,7 @@ export const PendidikanMatematika = () => {
                     : 'text-primary/70 hover:text-primary hover:bg-stone-200/50'
                 }`}
               >
-                Kolaborasi
+                Agenda & Kolaborasi
               </button>
             </div>
           </div>
@@ -609,17 +662,30 @@ export const PendidikanMatematika = () => {
             </div>
 
             {/* Modal Footer */}
-            <div className="px-6 py-4 bg-stone-50/80 border-t border-stone-100 flex items-center justify-between">
+            <div className="px-6 py-4 bg-stone-50/80 border-t border-stone-100 flex items-center justify-between gap-4 flex-wrap">
               <span className="text-xs font-mono text-primary/60 flex items-center gap-1.5">
                 <MapPin className="w-3.5 h-3.5 text-yellow-600" />
                 <span>{selectedItem.location}</span>
               </span>
-              <button
-                onClick={() => setSelectedItem(null)}
-                className="px-5 py-2 bg-primary text-white text-xs font-bold rounded-xl hover:bg-green-900 transition-colors cursor-pointer"
-              >
-                Tutup
-              </button>
+              <div className="flex items-center gap-2.5">
+                {selectedItem.link && (
+                  <a
+                    href={selectedItem.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 bg-yellow-50 text-yellow-900 border border-yellow-300 text-xs font-bold rounded-xl hover:bg-yellow-100 transition-colors"
+                  >
+                    <span>Kunjungi Laman Jurnal</span>
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                )}
+                <button
+                  onClick={() => setSelectedItem(null)}
+                  className="px-5 py-2 bg-primary text-white text-xs font-bold rounded-xl hover:bg-green-900 transition-colors cursor-pointer"
+                >
+                  Tutup
+                </button>
+              </div>
             </div>
           </div>
         </div>

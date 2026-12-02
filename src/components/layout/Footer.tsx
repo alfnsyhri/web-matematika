@@ -5,7 +5,7 @@ import logo from '../../assets/logo.png';
 
 export const Footer = () => {
   return (
-    <footer className="bg-dark pt-24 pb-12 text-white border-t border-accent/20 relative overflow-hidden">
+    <footer id="footer" className="bg-dark pt-24 pb-12 text-white border-t border-accent/20 relative overflow-hidden">
       {/* Subtle gold glow at top */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-px bg-gradient-to-r from-transparent via-accent to-transparent" />
       

@@ -104,6 +104,14 @@ export const Navbar = () => {
     );
   };
 
+  const scrollToFooter = () => {
+    setMobileMenuOpen(false);
+    const footerEl = document.getElementById('footer');
+    if (footerEl) {
+      footerEl.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
   const DesktopDropdown = ({ item, isSubmenu = false, isScrolled, isHomePage }: { item: NavItem, isSubmenu?: boolean, isScrolled: boolean, isHomePage: boolean }) => {
     const [isOpen, setIsOpen] = useState(false);
     const timeoutRef = useRef<NodeJS.Timeout | null>(null);
@@ -243,17 +251,18 @@ export const Navbar = () => {
                 )}
               </div>
             ))}
-            <Link
-              to="/contact"
+            <button
+              type="button"
+              onClick={scrollToFooter}
               className={cn(
-                "px-6 py-2.5 font-bold rounded-full text-xs shadow-lg transition-all hover:scale-105 active:scale-95 ml-3 border",
+                "px-6 py-2.5 font-bold rounded-full text-xs shadow-lg transition-all hover:scale-105 active:scale-95 ml-3 border cursor-pointer",
                 isScrolled || isHomePage
                   ? "bg-accent text-primary border-accent-light/40 shadow-accent/20 hover:bg-accent-light"
                   : "bg-primary text-white border-primary shadow-primary/20 hover:bg-secondary"
               )}
             >
-              Hubungi Kami
-            </Link>
+              Kontak
+            </button>
           </div>
 
           {/* Mobile Toggle */}
@@ -400,13 +409,13 @@ export const Navbar = () => {
                 </div>
               ))}
 
-              <Link
-                to="/contact"
-                onClick={() => setMobileMenuOpen(false)}
-                className="mt-6 py-4 bg-accent text-primary font-bold rounded-2xl text-center text-base block shadow-xl hover:bg-accent-light transition-colors"
+              <button
+                type="button"
+                onClick={scrollToFooter}
+                className="mt-6 py-4 bg-accent text-primary font-bold rounded-2xl text-center text-base block shadow-xl hover:bg-accent-light transition-colors cursor-pointer"
               >
-                Hubungi Kami
-              </Link>
+                Kontak
+              </button>
             </div>
           </motion.div>
         )}

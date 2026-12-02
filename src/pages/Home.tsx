@@ -9,6 +9,7 @@ import { SectionHeading } from '@/src/components/ui/SectionHeading';
 import { Counter } from '@/src/components/ui/Counter';
 import { Link } from 'react-router-dom';
 import { cn } from '@/src/lib/utils';
+import { allWartaJurusan } from '@/src/data/wartaJurusan';
 
 export const Home = () => {
   const { scrollYProgress } = useScroll();
@@ -494,56 +495,63 @@ export const Home = () => {
           
           <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
             {[
-              { 
-                tag: 'Prestasi', 
-                title: 'Tim Mahasiswa Juara 1 Olimpiade Matematika dan Informatika Nasional 2026', 
-                date: '12 Mei 2026', 
-                img: 'https://images.unsplash.com/photo-1507413245164-6160d8298b31?auto=format&fit=crop&q=80&w=800' 
-              },
-              { 
-                tag: 'Seminar', 
-                title: 'Seminar Internasional: Peran Data Science dan AI dalam Transformasi Digital Bangsa', 
-                date: '08 Mei 2026', 
-                img: 'https://images.unsplash.com/photo-1576086213369-97a306d36557?auto=format&fit=crop&q=80&w=800' 
-              },
-              { 
-                tag: 'Hackathon', 
-                title: 'Mahasiswa Ilmu Komputer Raih Best Prototype pada Hackathon Sumatera Digital', 
-                date: '02 Mei 2026', 
-                img: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&q=80&w=800' 
-              },
-            ].map((news, i) => (
+              allWartaJurusan.find(item => item.id === 'mtk-akreditasi-unggul'),
+              allWartaJurusan.find(item => item.id === 'pend-pkm-rsh-1st'),
+              allWartaJurusan.find(item => item.id === 'stat-pimnas-39-archangel'),
+            ]
+              .filter((news): news is NonNullable<typeof news> => Boolean(news))
+              .map((news, i) => (
               <motion.div 
-                key={i}
+                key={news.id}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.1 }}
-                className="bg-white/5 border border-white/10 rounded-[2.5rem] overflow-hidden hover:bg-white/10 hover:border-accent/30 transition-all group shadow-lg"
+                className="bg-white/5 border border-white/10 rounded-[2.5rem] overflow-hidden hover:bg-white/10 hover:border-accent/30 transition-all group shadow-lg flex flex-col justify-between"
               >
-                <div className="aspect-video overflow-hidden">
-                  <img 
-                    src={news.img} 
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90" 
-                    alt={news.title} 
-                  />
-                </div>
-                <div className="p-8">
-                  <span className="text-accent text-xs font-mono font-bold tracking-widest mb-3 block uppercase">
-                    {news.tag}
-                  </span>
-                  <h4 className="text-xl font-display font-bold mb-6 italic leading-snug group-hover:text-accent transition-colors">
-                    "{news.title}"
-                  </h4>
-                  <div className="flex justify-between items-center text-xs text-white/60">
-                    <div className="flex items-center gap-2">
-                      <Calendar className="w-4 h-4 text-accent" />
-                      <span>{news.date}</span>
-                    </div>
-                    <ArrowRight className="w-4 h-4 opacity-0 group-hover:opacity-100 group-hover:translate-x-1.5 transition-all text-accent" />
+                <Link to="/informasi/berita" className="block flex-1">
+                  <div className="aspect-video overflow-hidden">
+                    <img 
+                      src={news.image} 
+                      className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500 opacity-95" 
+                      alt={news.title} 
+                    />
                   </div>
+                  <div className="p-8 pb-4">
+                    <div className="flex items-center justify-between gap-2 mb-3">
+                      <span className="text-accent text-xs font-mono font-bold tracking-widest uppercase">
+                        {news.categoryLabel}
+                      </span>
+                      <span className="text-[11px] font-mono text-white/60">
+                        {news.prodiLabel}
+                      </span>
+                    </div>
+                    <h4 className="text-xl font-display font-bold mb-4 italic leading-snug group-hover:text-accent transition-colors line-clamp-2">
+                      {news.title}
+                    </h4>
+                  </div>
+                </Link>
+                <div className="px-8 pb-8 flex justify-between items-center text-xs text-white/60">
+                  <div className="flex items-center gap-2">
+                    <Calendar className="w-4 h-4 text-accent" />
+                    <span>{news.date}</span>
+                  </div>
+                  <Link to="/informasi/berita" className="inline-flex items-center gap-1 text-accent opacity-80 group-hover:opacity-100 group-hover:translate-x-1 transition-all">
+                    <span>Selengkapnya</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
                 </div>
               </motion.div>
             ))}
+          </div>
+
+          <div className="mt-12 text-center">
+            <Link
+              to="/informasi/berita"
+              className="inline-flex items-center gap-3 px-8 py-4 bg-accent text-primary font-bold rounded-full hover:bg-accent-light transition-all shadow-lg text-sm"
+            >
+              Lihat Semua Berita Jurusan ({allWartaJurusan.length})
+              <ArrowRight className="w-4 h-4" />
+            </Link>
           </div>
         </div>
       </section>
@@ -567,12 +575,16 @@ export const Home = () => {
               Bergabunglah bersama kami di FMIPA Universitas Negeri Medan dan wujudkan potensi Anda dalam sains, komputasi, dan analisis data modern.
             </p>
             <div className="flex flex-wrap justify-center gap-5 pt-4">
-              <Link 
-                to="/contact" 
-                className="px-10 py-5 bg-accent text-primary font-bold rounded-full hover:bg-accent-light transition-all shadow-2xl hover:scale-105 active:scale-95 text-sm"
+              <button
+                type="button"
+                onClick={() => {
+                  const footerEl = document.getElementById('footer');
+                  if (footerEl) footerEl.scrollIntoView({ behavior: 'smooth' });
+                }}
+                className="px-10 py-5 bg-accent text-primary font-bold rounded-full hover:bg-accent-light transition-all shadow-2xl hover:scale-105 active:scale-95 text-sm cursor-pointer"
               >
-                Hubungi Kami Sekarang
-              </Link>
+                Kontak
+              </button>
               <Link 
                 to="/programs" 
                 className="px-10 py-5 border-2 border-accent/60 text-white font-bold rounded-full hover:bg-white hover:text-primary transition-all hover:scale-105 active:scale-95 text-sm backdrop-blur-sm"
